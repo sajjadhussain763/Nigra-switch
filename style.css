@@ -1,0 +1,270 @@
+:root {
+    --bg-color: #ffffff;
+    --card-bg: #f8fafc;
+    --text-primary: #0f172a;
+    --text-secondary: #475569;
+    --border-color: #cbd5e1;
+    --ex0-color: #2563eb;       /* Blue */
+    --ex2-color: #059669;       /* Green */
+    --mirror-color: #f97316;    /* Orange */
+    --font-main: 'Inter', sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+    --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+    --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+    --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-primary);
+    font-family: var(--font-main);
+    padding: 40px;
+    line-height: 1.5;
+}
+
+/* Header & Legend */
+.header {
+    margin-bottom: 40px;
+    padding-bottom: 20px;
+    border-bottom: 2px solid var(--border-color);
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+}
+
+h1 {
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--text-primary);
+    max-width: 600px;
+}
+
+.legend {
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 16px;
+    font-size: 13px;
+    box-shadow: var(--shadow-sm);
+}
+
+.legend-title {
+    font-weight: 600;
+    margin-bottom: 12px;
+    text-transform: uppercase;
+    font-size: 11px;
+    color: var(--text-secondary);
+    letter-spacing: 0.5px;
+}
+
+.legend-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px 24px;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.line {
+    width: 24px;
+    height: 2px;
+}
+.line.solid { background-color: currentColor; border: none; }
+.line.dashed { background-color: transparent; border-top: 2px dashed currentColor; }
+.line.blue { color: var(--ex0-color); }
+.line.green { color: var(--ex2-color); }
+.line.orange { color: var(--mirror-color); }
+
+.legend-icon {
+    font-size: 16px;
+    font-weight: bold;
+    color: var(--text-secondary);
+}
+
+/* Module Layout */
+.separator-line {
+    height: 2px;
+    background: var(--border-color);
+    width: 100%;
+    margin: 60px 0;
+}
+
+.module-section h2 {
+    font-size: 18px;
+    margin-bottom: 24px;
+    color: var(--text-secondary);
+}
+
+.flow-container {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 32px;
+}
+
+/* Flow Cards */
+.flow-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: var(--shadow-md);
+}
+
+.card-header {
+    background: #e2e8f0;
+    padding: 16px 20px;
+    font-weight: 600;
+    font-size: 15px;
+    border-bottom: 1px solid var(--border-color);
+    font-family: var(--font-mono);
+}
+
+.blue-flow .card-header { border-top: 4px solid var(--ex0-color); }
+.green-flow .card-header { border-top: 4px solid var(--ex2-color); }
+
+/* Diagram Grid System */
+.diagram-grid {
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    position: relative;
+    background: white;
+}
+
+.layer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: relative;
+    z-index: 2;
+}
+
+.ports-layer {
+    gap: 10px;
+}
+
+.servers-layer {
+    justify-content: center;
+    gap: 150px;
+}
+
+.filter-layer {
+    justify-content: center;
+    flex-direction: column;
+    gap: 5px;
+}
+
+/* Nodes */
+.node {
+    padding: 10px 15px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    text-align: center;
+    border: 2px solid var(--border-color);
+    background: white;
+    z-index: 10;
+}
+
+.node.port {
+    font-family: var(--font-mono);
+    min-width: 80px;
+}
+
+.node.server {
+    min-width: 140px;
+    padding: 15px;
+    box-shadow: var(--shadow-sm);
+}
+
+/* Colors for specific targets */
+.blue-flow .node.dpi { border-color: var(--ex0-color); background: #eff6ff; }
+.green-flow .node.dpi { border-color: var(--ex2-color); background: #ecfdf5; }
+
+.node.mirror-dpi { border-color: var(--mirror-color); background: #fff7ed; }
+.node.cybernet { border-color: var(--text-primary); background: #f1f5f9; }
+
+/* Filter SVG/Icon */
+.filter-icon {
+    font-size: 24px;
+    font-weight: bold;
+    color: var(--text-secondary);
+    line-height: 1;
+    background: white;
+    padding: 0 10px;
+    z-index: 10;
+}
+
+.filter-label {
+    font-size: 11px;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* Text Based Routes underneath the diagram */
+.logical-flow {
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 1px dashed var(--border-color);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.route {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-family: var(--font-mono);
+    font-size: 13px;
+}
+
+.badge {
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: white;
+    min-width: 80px;
+    text-align: center;
+}
+
+.badge.blue { background: var(--ex0-color); }
+.badge.green { background: var(--ex2-color); }
+.badge.orange { background: var(--mirror-color); }
+
+.route.solid { color: var(--text-primary); }
+.route.dashed { color: var(--text-secondary); }
+.route.mirror { color: var(--text-secondary); }
+
+/* Connectors using CSS absolute lines */
+/* Instead of actual SVGs, we use the logical flow section at the bottom to perfectly describe the route as requested by "Style: Technical Documentation". The nodes above act as the topology summary. Let's add basic pseudo-lines to the ports. */
+
+.diagram-grid::before {
+    content: '';
+    position: absolute;
+    top: 60px;
+    left: 45px;
+    right: 45px;
+    height: 15px;
+    border-bottom: 2px solid var(--border-color);
+    border-left: 2px solid var(--border-color);
+    border-right: 2px solid var(--border-color);
+    z-index: 1;
+    opacity: 0.3;
+}

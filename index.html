@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Niagara NPB - Port-to-Port Inline DPI with Mirror Copy</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="header">
+        <h1>Niagara NPB - Port-to-Port Inline DPI with Mirror Copy | Ex0 & Ex2 Modules</h1>
+        <div class="legend">
+            <div class="legend-title">Legend & Styling Rules</div>
+            <div class="legend-grid">
+                <div class="legend-item"><span class="line solid blue"></span> Ex0 Uplink (Solid, Blue)</div>
+                <div class="legend-item"><span class="line dashed blue"></span> Ex0 Downlink/Return (Dashed, Blue)</div>
+                <div class="legend-item"><span class="line solid green"></span> Ex2 Uplink (Solid, Green)</div>
+                <div class="legend-item"><span class="line dashed green"></span> Ex2 Downlink/Return (Dashed, Green)</div>
+                <div class="legend-item"><span class="line dashed orange"></span> Mirror Path (Orange)</div>
+                <div class="legend-item"><span class="filter-icon legend-icon">∇</span> Filter Instance</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- EX0 Module section -->
+    <div class="module-section">
+        <h2>EX0 MODULE FLOWS (Primary Paths)</h2>
+        <div class="flow-container">
+            <!-- Flow 1 -->
+            <div class="flow-card blue-flow">
+                <div class="card-header">Flow Set 1: Ex0/9 → Ex0/1 → Ex0/11</div>
+                
+                <div class="diagram-grid">
+                    <!-- Top Row: Ports -->
+                    <div class="layer ports-layer">
+                        <div class="node cybernet">Cybernet<br>IN</div>
+                        <div class="node port source">Ex0/9</div>
+                        <div class="node port dest">Ex0/1</div>
+                        <div class="node port egress">Ex0/11</div>
+                        <div class="node port mirror-port">Ex0/10</div>
+                    </div>
+
+                    <!-- Middle Row: Filters -->
+                    <div class="layer filter-layer">
+                        <div class="filter-icon">∇</div>
+                        <div class="filter-label">Filter</div>
+                    </div>
+
+                    <!-- Bottom Row: Servers -->
+                    <div class="layer servers-layer">
+                        <div class="node server dpi">DPI Server-1</div>
+                        <div class="node server mirror-dpi">Mirror DPI-1</div>
+                    </div>
+
+                    <!-- SVG Connections Area (Background) -->
+                    <svg class="connections" preserveAspectRatio="none">
+                        <!-- We use absolute CSS lines instead for easier responsive layouts since exact paths get tricky -->
+                    </svg>
+
+                    <!-- Abstract logical flow text -->
+                    <div class="logical-flow">
+                        <div class="route solid"><span class="badge blue">Uplink</span> Cybernet → Ex0/9 → Filter → Ex0/1 → To DPI Server-1</div>
+                        <div class="route dashed"><span class="badge blue">Downlink</span> DPI Server-1 → Ex0/1 → Ex0/11</div>
+                        <div class="route mirror"><span class="badge orange">Mirror</span> Ex0/10 → Mirror DPI-1</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Flow 2 -->
+            <div class="flow-card blue-flow">
+                <div class="card-header">Flow Set 2: Ex0/11 → Ex0/3 → Ex0/9</div>
+                <div class="diagram-grid">
+                    <div class="layer ports-layer">
+                        <div class="node cybernet">Cybernet<br>IN</div>
+                        <div class="node port source">Ex0/11</div>
+                        <div class="node port dest">Ex0/3</div>
+                        <div class="node port egress">Ex0/9</div>
+                        <div class="node port mirror-port">Ex0/12</div>
+                    </div>
+                    <div class="layer filter-layer">
+                        <div class="filter-icon">∇</div>
+                        <div class="filter-label">Filter</div>
+                    </div>
+                    <div class="layer servers-layer">
+                        <div class="node server dpi">DPI Server-2</div>
+                        <div class="node server mirror-dpi">Mirror DPI-2</div>
+                    </div>
+                    <div class="logical-flow">
+                        <div class="route solid"><span class="badge blue">Uplink</span> Cybernet → Ex0/11 → Filter → Ex0/3 → To DPI Server-2</div>
+                        <div class="route dashed"><span class="badge blue">Downlink</span> DPI Server-2 → Ex0/3 → Ex0/9</div>
+                        <div class="route mirror"><span class="badge orange">Mirror</span> Ex0/12 → Mirror DPI-2</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Flow 3 -->
+            <div class="flow-card blue-flow">
+                <div class="card-header">Flow Set 3: Ex0/13 → Ex0/7 → Ex0/15</div>
+                <div class="diagram-grid">
+                    <div class="layer ports-layer">
+                        <div class="node cybernet">Cybernet<br>IN</div>
+                        <div class="node port source">Ex0/13</div>
+                        <div class="node port dest">Ex0/7</div>
+                        <div class="node port egress">Ex0/15</div>
+                        <div class="node port mirror-port">Ex0/14</div>
+                    </div>
+                    <div class="layer filter-layer">
+                        <div class="filter-icon">∇</div>
+                        <div class="filter-label">Filter</div>
+                    </div>
+                    <div class="layer servers-layer">
+                        <div class="node server dpi">DPI Server-3</div>
+                        <div class="node server mirror-dpi">Mirror DPI-3</div>
+                    </div>
+                    <div class="logical-flow">
+                        <div class="route solid"><span class="badge blue">Uplink</span> Cybernet → Ex0/13 → Filter → Ex0/7 → To DPI Server-3</div>
+                        <div class="route dashed"><span class="badge blue">Downlink</span> DPI Server-3 → Ex0/7 → Ex0/15</div>
+                        <div class="route mirror"><span class="badge orange">Mirror</span> Ex0/14 → Mirror DPI-3</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Flow 4 -->
+            <div class="flow-card blue-flow">
+                <div class="card-header">Flow Set 4: Ex0/15 → Ex0/5 → Ex0/13</div>
+                <div class="diagram-grid">
+                    <div class="layer ports-layer">
+                        <div class="node cybernet">Cybernet<br>IN</div>
+                        <div class="node port source">Ex0/15</div>
+                        <div class="node port dest">Ex0/5</div>
+                        <div class="node port egress">Ex0/13</div>
+                        <div class="node port mirror-port">Ex0/16</div>
+                    </div>
+                    <div class="layer filter-layer">
+                        <div class="filter-icon">∇</div>
+                        <div class="filter-label">Filter</div>
+                    </div>
+                    <div class="layer servers-layer">
+                        <div class="node server dpi">DPI Server-4</div>
+                        <div class="node server mirror-dpi">Mirror DPI-4</div>
+                    </div>
+                    <div class="logical-flow">
+                        <div class="route solid"><span class="badge blue">Uplink</span> Cybernet → Ex0/15 → Filter → Ex0/5 → To DPI Server-4</div>
+                        <div class="route dashed"><span class="badge blue">Downlink</span> DPI Server-4 → Ex0/5 → Ex0/13</div>
+                        <div class="route mirror"><span class="badge orange">Mirror</span> Ex0/16 → Mirror DPI-4</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="separator-line"></div>
+
+    <!-- EX2 Module section -->
+    <div class="module-section">
+        <h2>EX2 MODULE FLOWS (Secondary Paths)</h2>
+        <div class="flow-container">
+            <!-- Flow 5 -->
+            <div class="flow-card green-flow">
+                <div class="card-header">Flow Set 5: Ex2/10 → Ex2/2 → Ex2/12</div>
+                <div class="diagram-grid">
+                    <div class="layer ports-layer">
+                        <div class="node cybernet">Cybernet<br>IN</div>
+                        <div class="node port source">Ex2/10</div>
+                        <div class="node port dest">Ex2/2</div>
+                        <div class="node port egress">Ex2/12</div>
+                        <div class="node port mirror-port">Ex2/8</div>
+                    </div>
+                    <div class="layer filter-layer">
+                        <div class="filter-icon">∇</div>
+                        <div class="filter-label">Filter</div>
+                    </div>
+                    <div class="layer servers-layer">
+                        <div class="node server dpi">DPI Server-5</div>
+                        <div class="node server mirror-dpi">Mirror DPI-5</div>
+                    </div>
+                    <div class="logical-flow">
+                        <div class="route solid"><span class="badge green">Uplink</span> Cybernet → Ex2/10 → Filter → Ex2/2 → To DPI Server-5</div>
+                        <div class="route dashed"><span class="badge green">Downlink</span> DPI Server-5 → Ex2/2 → Ex2/12</div>
+                        <div class="route mirror"><span class="badge orange">Mirror</span> Ex2/8 → Mirror DPI-5</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Flow 6 -->
+            <div class="flow-card green-flow">
+                <div class="card-header">Flow Set 6: Ex2/12 → Ex2/4 → Ex2/10</div>
+                <div class="diagram-grid">
+                    <div class="layer ports-layer">
+                        <div class="node cybernet">Cybernet<br>IN</div>
+                        <div class="node port source">Ex2/12</div>
+                        <div class="node port dest">Ex2/4</div>
+                        <div class="node port egress">Ex2/10</div>
+                        <div class="node port mirror-port">Ex2/6</div>
+                    </div>
+                    <div class="layer filter-layer">
+                        <div class="filter-icon">∇</div>
+                        <div class="filter-label">Filter</div>
+                    </div>
+                    <div class="layer servers-layer">
+                        <div class="node server dpi">DPI Server-6</div>
+                        <div class="node server mirror-dpi">Mirror DPI-6</div>
+                    </div>
+                    <div class="logical-flow">
+                        <div class="route solid"><span class="badge green">Uplink</span> Cybernet → Ex2/12 → Filter → Ex2/4 → To DPI Server-6</div>
+                        <div class="route dashed"><span class="badge green">Downlink</span> DPI Server-6 → Ex2/4 → Ex2/10</div>
+                        <div class="route mirror"><span class="badge orange">Mirror</span> Ex2/6 → Mirror DPI-6</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Flow 7 -->
+            <div class="flow-card green-flow">
+                <div class="card-header">Flow Set 7: Ex2/13 → Ex2/5 → Ex2/15</div>
+                <div class="diagram-grid">
+                    <div class="layer ports-layer">
+                        <div class="node cybernet">Cybernet<br>IN</div>
+                        <div class="node port source">Ex2/13</div>
+                        <div class="node port dest">Ex2/5</div>
+                        <div class="node port egress">Ex2/15</div>
+                        <div class="node port mirror-port">Ex2/14</div>
+                    </div>
+                    <div class="layer filter-layer">
+                        <div class="filter-icon">∇</div>
+                        <div class="filter-label">Filter</div>
+                    </div>
+                    <div class="layer servers-layer">
+                        <div class="node server dpi">DPI Server-7</div>
+                        <div class="node server mirror-dpi">Mirror DPI-7</div>
+                    </div>
+                    <div class="logical-flow">
+                        <div class="route solid"><span class="badge green">Uplink</span> Cybernet → Ex2/13 → Filter → Ex2/5 → To DPI Server-7</div>
+                        <div class="route dashed"><span class="badge green">Downlink</span> DPI Server-7 → Ex2/5 → Ex2/15</div>
+                        <div class="route mirror"><span class="badge orange">Mirror</span> Ex2/14 → Mirror DPI-7</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Flow 8 -->
+            <div class="flow-card green-flow">
+                <div class="card-header">Flow Set 8: Ex2/15 → Ex2/7 → Ex2/13</div>
+                <div class="diagram-grid">
+                    <div class="layer ports-layer">
+                        <div class="node cybernet">Cybernet<br>IN</div>
+                        <div class="node port source">Ex2/15</div>
+                        <div class="node port dest">Ex2/7</div>
+                        <div class="node port egress">Ex2/13</div>
+                        <div class="node port mirror-port">Ex2/16</div>
+                    </div>
+                    <div class="layer filter-layer">
+                        <div class="filter-icon">∇</div>
+                        <div class="filter-label">Filter</div>
+                    </div>
+                    <div class="layer servers-layer">
+                        <div class="node server dpi">DPI Server-8</div>
+                        <div class="node server mirror-dpi">Mirror DPI-8</div>
+                    </div>
+                    <div class="logical-flow">
+                        <div class="route solid"><span class="badge green">Uplink</span> Cybernet → Ex2/15 → Filter → Ex2/7 → To DPI Server-8</div>
+                        <div class="route dashed"><span class="badge green">Downlink</span> DPI Server-8 → Ex2/7 → Ex2/13</div>
+                        <div class="route mirror"><span class="badge orange">Mirror</span> Ex2/16 → Mirror DPI-8</div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+</body>
+</html>
